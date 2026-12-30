@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Hanna's Place Brand Palette */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Named Editorial Tokens */
+  --color-terracotta: #b45309;
+  --color-terracotta-light: #c26d2e;
+  --color-espresso: #1c1917;
+  --color-ivory: #faf8f5;
+  --color-indigo: #1e3a5f;
+  --color-emerald: #0f766e;
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #b45309;
+  --primary-foreground: #faf8f5;
+  --secondary: #f3ede4;
+  --secondary-foreground: #1c1917;
+  --muted: #f3ede4;
+  --muted-foreground: #57534e;
+  --accent: #1e3a5f;
+  --accent-foreground: #faf8f5;
+  --destructive: #b91c1c;
+  --destructive-foreground: #faf8f5;
+  --border: #e7e0d6;
+  --input: #dfd6c9;
+  --ring: #b45309;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-[#b45309]/20 selection:text-[#1c1917];
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+/* Subtle woven textile pattern overlay for editorial banners */
+.bg-textile-weave {
+  background-image:
+    radial-gradient(rgba(180, 83, 9, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(30, 58, 95, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Print styles for customer invoices and admin packing slips */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

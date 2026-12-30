@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="gele" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="#9A3412"/>
+      <rect y="0" width="80" height="8" fill="#C26D2E"/>
+      <rect y="10" width="80" height="4" fill="#F6D794"/>
+      <rect y="18" width="80" height="12" fill="#7C2D12"/>
+      <rect y="32" width="80" height="4" fill="#F6D794"/>
+    </pattern>
+    <linearGradient id="pleat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#FFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#gele)"/>
+  <rect width="800" height="1000" fill="url(#pleat)"/>
+</svg>

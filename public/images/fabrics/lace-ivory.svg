@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="lace" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#0F5E58"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#99E2D8" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <circle cx="60" cy="60" r="24" fill="none" stroke="#E6FAF7" stroke-width="3"/>
+      <circle cx="60" cy="60" r="9" fill="#0A403C" stroke="#E6FAF7" stroke-width="2"/>
+      <path d="M60 14 Q74 36 60 60 Q46 36 60 14 Z" fill="none" stroke="#D1F4EE" stroke-width="2"/>
+      <path d="M60 106 Q74 84 60 60 Q46 84 60 106 Z" fill="none" stroke="#D1F4EE" stroke-width="2"/>
+      <path d="M14 60 Q36 74 60 60 Q36 46 14 60 Z" fill="none" stroke="#D1F4EE" stroke-width="2"/>
+      <path d="M106 60 Q84 74 60 60 Q84 46 106 60 Z" fill="none" stroke="#D1F4EE" stroke-width="2"/>
+      <circle cx="0" cy="0" r="14" fill="none" stroke="#B7ECE4" stroke-width="2"/>
+      <circle cx="120" cy="0" r="14" fill="none" stroke="#B7ECE4" stroke-width="2"/>
+      <circle cx="0" cy="120" r="14" fill="none" stroke="#B7ECE4" stroke-width="2"/>
+      <circle cx="120" cy="120" r="14" fill="none" stroke="#B7ECE4" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#lace)"/>
+</svg>

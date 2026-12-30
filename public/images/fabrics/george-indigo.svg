@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="george" width="140" height="140" patternUnits="userSpaceOnUse">
+      <rect width="140" height="140" fill="#162A45"/>
+      <path d="M70 15 C95 35, 115 55, 70 125 C25 55, 45 35, 70 15 Z" fill="none" stroke="#E5B95C" stroke-width="3"/>
+      <path d="M15 70 C35 45, 55 25, 125 70 C55 115, 35 95, 15 70 Z" fill="none" stroke="#C26D2E" stroke-width="2"/>
+      <circle cx="70" cy="70" r="14" fill="#E5B95C" fill-opacity="0.85"/>
+      <circle cx="70" cy="70" r="6" fill="#162A45"/>
+      <circle cx="15" cy="15" r="5" fill="#F5D78E"/>
+      <circle cx="125" cy="15" r="5" fill="#F5D78E"/>
+      <circle cx="15" cy="125" r="5" fill="#F5D78E"/>
+      <circle cx="125" cy="125" r="5" fill="#F5D78E"/>
+    </pattern>
+    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1626" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B1626" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#george)"/>
+  <rect x="0" y="840" width="800" height="160" fill="#0F1F36" fill-opacity="0.85"/>
+  <line x1="0" y1="840" x2="800" y2="840" stroke="#E5B95C" stroke-width="6"/>
+  <line x1="0" y1="856" x2="800" y2="856" stroke="#E5B95C" stroke-width="2" stroke-dasharray="10 6"/>
+  <rect width="800" height="1000" fill="url(#velvet)"/>
+</svg>

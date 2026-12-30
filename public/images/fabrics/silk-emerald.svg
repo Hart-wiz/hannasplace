@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="brocade" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="#F2EBE0"/>
+      <path d="M60 12 C82 32 95 45 60 108 C25 45 38 32 60 12 Z" fill="#E3D7C4" fill-opacity="0.8"/>
+      <path d="M60 28 C74 42 82 52 60 92 C38 52 46 42 60 28 Z" fill="none" stroke="#CBB99E" stroke-width="2"/>
+      <circle cx="0" cy="60" r="20" fill="#E7DCCB"/>
+      <circle cx="120" cy="60" r="20" fill="#E7DCCB"/>
+    </pattern>
+    <linearGradient id="silkFold" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#1C1917" stop-opacity="0.1"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#1C1917" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#brocade)"/>
+  <rect width="800" height="1000" fill="url(#silkFold)"/>
+</svg>
