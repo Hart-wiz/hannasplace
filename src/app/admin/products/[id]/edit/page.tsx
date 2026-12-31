@@ -21,7 +21,7 @@ export default async function EditProductPage({
         <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
           Edit Textile Listing
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#1C1917]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           {product.title}
         </h1>
       </div>

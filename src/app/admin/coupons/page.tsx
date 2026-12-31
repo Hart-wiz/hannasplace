@@ -22,7 +22,7 @@ export default async function AdminCouponsPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
           Promotions &amp; Discounts
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#1C1917]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Coupons Manager
         </h1>
       </div>

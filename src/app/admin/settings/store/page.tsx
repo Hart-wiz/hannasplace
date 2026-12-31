@@ -10,7 +10,7 @@ export default async function AdminStoreSettingsPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
           Storefront Configuration
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#1C1917]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Store Settings &amp; Shipping Zones
         </h1>
       </div>

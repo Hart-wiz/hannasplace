@@ -16,7 +16,7 @@ export default async function AdminPaymentSettingsPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
           Security &amp; Billing Infrastructure
         </p>
-        <h1 className="font-serif text-3xl font-bold text-[#1C1917]">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">
           Payment Gateway Manager
         </h1>
       </div>

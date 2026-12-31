@@ -58,13 +58,19 @@ export function OrderStatusPanel({
   return (
     <form
       onSubmit={handleSave}
-      className="rounded-xl border border-[#E7E0D6] bg-white p-6 space-y-4 no-print"
+      className="rounded-xl border border-[#E7E0D6] bg-white p-4 sm:p-6 space-y-4 no-print"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 className="font-serif text-lg font-bold text-[#1C1917]">
           Fulfillment &amp; Dispatch Controls
         </h2>
-        <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="w-full sm:w-auto"
+          onClick={() => window.print()}
+        >
           <Printer className="h-3.5 w-3.5" />
           Print Packing Slip
         </Button>
@@ -98,7 +104,7 @@ export function OrderStatusPanel({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
         <label className="flex items-center gap-2.5 text-sm text-[#1C1917] cursor-pointer">
           <Switch
             checked={notifyCustomer}
@@ -107,7 +113,12 @@ export function OrderStatusPanel({
           <span>Send Resend email update to customer</span>
         </label>
 
-        <Button type="submit" variant="primary" disabled={saving}>
+        <Button
+          type="submit"
+          variant="primary"
+          className="w-full sm:w-auto"
+          disabled={saving}
+        >
           <Save className="h-4 w-4" />
           {saving ? "Updating..." : "Update Order Status"}
         </Button>

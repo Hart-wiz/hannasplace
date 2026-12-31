@@ -42,14 +42,14 @@ export function AnalyticsCharts({ data }: { data: TrendPoint[] }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <Card className="lg:col-span-8">
-        <CardHeader className="flex flex-row items-center justify-between gap-4">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 sm:p-6">
           <div>
-            <CardTitle>Revenue Trend (₦)</CardTitle>
+            <CardTitle className="text-lg sm:text-xl">Revenue Trend (₦)</CardTitle>
             <p className="text-xs text-[#57534E] mt-1">
               Verified Paystack transactions across all textile lines
             </p>
           </div>
-          <div className="inline-flex rounded-lg bg-[#F3EDE4] p-1 text-xs">
+          <div className="inline-flex self-start sm:self-auto rounded-lg bg-[#F3EDE4] p-1 text-xs">
             {(["7d", "30d", "90d", "1y"] as RangeKey[]).map((key) => (
               <button
                 key={key}
@@ -66,9 +66,9 @@ export function AnalyticsCharts({ data }: { data: TrendPoint[] }) {
             ))}
           </div>
         </CardHeader>
-        <CardContent className="h-72">
+        <CardContent className="h-56 sm:h-72 px-2 sm:px-6 pb-4 sm:pb-6">
           <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={filtered}>
+            <AreaChart data={filtered} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#B45309" stopOpacity={0.3} />
@@ -76,9 +76,14 @@ export function AnalyticsCharts({ data }: { data: TrendPoint[] }) {
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#EAE3D9" />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#57534E" }} />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 10, fill: "#57534E" }}
+                interval="preserveStartEnd"
+              />
               <YAxis
-                tick={{ fontSize: 11, fill: "#57534E" }}
+                width={48}
+                tick={{ fontSize: 10, fill: "#57534E" }}
                 tickFormatter={(v) => `₦${Math.round(Number(v) / 1000)}k`}
               />
               <Tooltip
@@ -97,18 +102,22 @@ export function AnalyticsCharts({ data }: { data: TrendPoint[] }) {
       </Card>
 
       <Card className="lg:col-span-4">
-        <CardHeader>
-          <CardTitle>Order Volume</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">Order Volume</CardTitle>
           <p className="text-xs text-[#57534E] mt-1">
             Completed orders per period ({range.toUpperCase()})
           </p>
         </CardHeader>
-        <CardContent className="h-72">
+        <CardContent className="h-56 sm:h-72 px-2 sm:px-6 pb-4 sm:pb-6">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={filtered}>
+            <BarChart data={filtered} margin={{ top: 5, right: 10, left: -12, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#EAE3D9" />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#57534E" }} />
-              <YAxis tick={{ fontSize: 11, fill: "#57534E" }} />
+              <XAxis
+                dataKey="label"
+                tick={{ fontSize: 10, fill: "#57534E" }}
+                interval="preserveStartEnd"
+              />
+              <YAxis width={36} tick={{ fontSize: 10, fill: "#57534E" }} />
               <Tooltip />
               <Bar dataKey="orders" fill="#1E3A5F" radius={[6, 6, 0, 0]} />
             </BarChart>

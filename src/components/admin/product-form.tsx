@@ -198,10 +198,12 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>Fabric Information &amp; Specifications</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Fabric Information &amp; Specifications
+          </CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="p-title">Fabric Title</Label>
             <Input
@@ -346,10 +348,12 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
 
       {/* Cloudinary Drag-and-Drop Image Uploader */}
       <Card>
-        <CardHeader>
-          <CardTitle>Fabric Gallery (Cloudinary)</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Fabric Gallery (Cloudinary)
+          </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           <CloudinaryUploader
             images={images}
             onChange={setImages}
@@ -360,20 +364,28 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
 
       {/* Colourways, Yardage Pricing & Stock */}
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <CardTitle>Colourways, Yardage Pricing &amp; Inventory</CardTitle>
+            <CardTitle className="text-lg sm:text-xl">
+              Colourways, Yardage Pricing &amp; Inventory
+            </CardTitle>
             <p className="text-xs text-[#57534E] mt-1">
               Set Naira pricing per Yard, Half Piece (3 yds), Full Piece (6
               yds), and Bundle (12 yds).
             </p>
           </div>
-          <Button type="button" variant="outline" size="sm" onClick={addVariant}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={addVariant}
+            className="w-full sm:w-auto shrink-0"
+          >
             <Plus className="h-3.5 w-3.5" />
             Add Colourway
           </Button>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 space-y-4">
           {variants.map((v, idx) => (
             <div
               key={idx}
@@ -399,8 +411,8 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
                 )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                <div className="space-y-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                <div className="space-y-1 col-span-2 sm:col-span-1">
                   <Label className="text-xs">Colourway Name</Label>
                   <Input
                     required
@@ -410,7 +422,7 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
                     }
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 col-span-2 sm:col-span-1">
                   <Label className="text-xs">SKU</Label>
                   <Input
                     required
@@ -420,7 +432,7 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
                     }
                   />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 col-span-2 sm:col-span-1">
                   <Label className="text-xs">Swatch Color</Label>
                   <div className="flex gap-2">
                     <input
@@ -429,7 +441,7 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
                       onChange={(e) =>
                         updateVariant(idx, { hex_color: e.target.value })
                       }
-                      className="h-10 w-12 rounded border border-[#DFD6C9] bg-white p-1"
+                      className="h-10 w-12 shrink-0 rounded border border-[#DFD6C9] bg-white p-1"
                     />
                     <Input
                       value={v.hex_color}
@@ -546,15 +558,22 @@ export function ProductForm({ categories, initialProduct }: ProductFormProps) {
         </CardContent>
       </Card>
 
-      <div className="flex justify-end gap-3">
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
         <Button
           type="button"
           variant="outline"
+          className="w-full sm:w-auto"
           onClick={() => router.push("/admin/products")}
         >
           Cancel
         </Button>
-        <Button type="submit" variant="primary" size="lg" disabled={saving}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={saving}
+        >
           {saving
             ? "Saving..."
             : isEditing

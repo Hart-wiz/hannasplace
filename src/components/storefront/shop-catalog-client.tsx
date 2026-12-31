@@ -43,6 +43,15 @@ export function ShopCatalogClient({
   const [sort, setSort] = useState<
     "newest" | "price-asc" | "price-desc" | "best-selling"
   >("best-selling");
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+
+  const activeFilterCount =
+    (category !== "all" ? 1 : 0) +
+    (fabricType !== "all" ? 1 : 0) +
+    (occasion !== "all" ? 1 : 0) +
+    (colorQuery !== "all" ? 1 : 0) +
+    (maxPrice < 40000 ? 1 : 0) +
+    (inStockOnly ? 1 : 0);
 
   const availableColors = useMemo(() => {
     const map = new Map<string, string>();
@@ -315,20 +324,20 @@ export function ShopCatalogClient({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
       {/* Top Toolbar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E7E0D6]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-[#E7E0D6]">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
+          <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
             Hanna&apos;s Place Fabric Vault
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-1">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1C1917] mt-1">
             Shop Authentic Textiles
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 sm:w-64">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <div className="relative w-full sm:w-64">
             <Search className="h-4 w-4 text-[#8C857B] absolute left-3 top-1/2 -translate-y-1/2" />
             <Input
               value={search}
@@ -338,57 +347,111 @@ export function ShopCatalogClient({
             />
           </div>
 
-          <select
-            value={sort}
-            onChange={(e) =>
-              setSort(
-                e.target.value as
-                  | "newest"
-                  | "price-asc"
-                  | "price-desc"
-                  | "best-selling"
-              )
-            }
-            aria-label="Sort fabrics"
-            className="h-10 rounded-md border border-[#DFD6C9] bg-white px-3 text-sm text-[#1C1917]"
-          >
-            <option value="best-selling">Sort: Best Selling</option>
-            <option value="newest">Sort: Newest Arrivals</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-          </select>
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5">
+            <select
+              value={sort}
+              onChange={(e) =>
+                setSort(
+                  e.target.value as
+                    | "newest"
+                    | "price-asc"
+                    | "price-desc"
+                    | "best-selling"
+                )
+              }
+              aria-label="Sort fabrics"
+              className="h-10 w-full sm:w-auto rounded-md border border-[#DFD6C9] bg-white px-2.5 sm:px-3 text-xs sm:text-sm text-[#1C1917]"
+            >
+              <option value="best-selling">Best Selling</option>
+              <option value="newest">Newest Arrivals</option>
+              <option value="price-asc">Price: Low–High</option>
+              <option value="price-desc">Price: High–Low</option>
+            </select>
 
-          {/* Mobile Filters Sheet */}
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" className="lg:hidden">
-                <SlidersHorizontal className="h-4 w-4" />
-                Filters
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="overflow-y-auto p-6">
-              <SheetHeader className="px-0 pt-0 pb-4">
-                <SheetTitle className="flex items-center gap-2">
-                  <Filter className="h-4 w-4 text-[#B45309]" />
-                  Filter Fabrics
-                </SheetTitle>
-              </SheetHeader>
-              {FilterControls}
-            </SheetContent>
-          </Sheet>
+            {/* Mobile Filters Sheet */}
+            <Sheet open={filterSheetOpen} onOpenChange={setFilterSheetOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" className="lg:hidden w-full sm:w-auto">
+                  <SlidersHorizontal className="h-4 w-4" />
+                  <span>Filters</span>
+                  {activeFilterCount > 0 && (
+                    <Badge
+                      variant="primary"
+                      className="ml-0.5 h-5 min-w-5 px-1.5 text-[10px]"
+                    >
+                      {activeFilterCount}
+                    </Badge>
+                  )}
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="left"
+                className="w-[88vw] max-w-sm overflow-y-auto p-5 flex flex-col"
+              >
+                <SheetHeader className="px-0 pt-0 pb-4">
+                  <SheetTitle className="flex items-center gap-2">
+                    <Filter className="h-4 w-4 text-[#B45309]" />
+                    Filter Fabrics
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="flex-1 overflow-y-auto pr-1">
+                  {FilterControls}
+                </div>
+                <div className="pt-4 mt-4 border-t border-[#E7E0D6]">
+                  <Button
+                    type="button"
+                    variant="primary"
+                    className="w-full"
+                    onClick={() => setFilterSheetOpen(false)}
+                  >
+                    Show {filtered.length} Fabric{filtered.length === 1 ? "" : "s"}
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
 
+      {/* Quick Category Pills on Mobile / Tablet */}
+      <div className="lg:hidden flex items-center gap-2 overflow-x-auto py-3 -mx-3 px-3 border-b border-[#E7E0D6]/70">
+        <button
+          type="button"
+          onClick={() => setCategory("all")}
+          className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+            category === "all"
+              ? "bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]"
+              : "bg-white text-[#1C1917] border-[#DFD6C9]"
+          }`}
+        >
+          All Fabrics
+        </button>
+        {categories.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            onClick={() => setCategory(c.slug)}
+            className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+              category === c.slug
+                ? "bg-[#1C1917] text-[#FAF8F5] border-[#1C1917]"
+                : "bg-white text-[#1C1917] border-[#DFD6C9]"
+            }`}
+          >
+            {c.name}
+          </button>
+        ))}
+      </div>
+
       {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-5 sm:pt-8">
         <aside className="hidden lg:block lg:col-span-3">
           <div className="sticky top-28 rounded-xl border border-[#E7E0D6] bg-white/80 p-5">
             {FilterControls}
           </div>
         </aside>
 
-        <div className="lg:col-span-9 space-y-6">
-          <div className="flex items-center justify-between text-xs text-[#57534E]">
+        <div className="lg:col-span-9 space-y-4 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
             <span>
               Showing <strong className="text-[#1C1917]">{filtered.length}</strong>{" "}
               curated textile{filtered.length === 1 ? "" : "s"}
@@ -407,7 +470,7 @@ export function ShopCatalogClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#DFD6C9] bg-white p-12 text-center space-y-4">
+            <div className="rounded-xl border border-dashed border-[#DFD6C9] bg-white p-8 sm:p-12 text-center space-y-4">
               <p className="font-serif text-xl font-semibold text-[#1C1917]">
                 No fabrics match your current filters
               </p>
@@ -420,7 +483,7 @@ export function ShopCatalogClient({
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
               {filtered.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

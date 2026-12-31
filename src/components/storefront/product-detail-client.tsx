@@ -195,9 +195,9 @@ export function ProductDetailClient({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-12 space-y-10 sm:space-y-16 overflow-x-clip">
       {/* Breadcrumbs */}
-      <nav className="text-xs text-[#57534E] flex items-center gap-2 flex-wrap">
+      <nav className="text-xs text-[#57534E] flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <Link href="/" className="hover:text-[#B45309]">
           Home
         </Link>
@@ -217,19 +217,21 @@ export function ProductDetailClient({
           </>
         )}
         <span>/</span>
-        <span className="text-[#1C1917] font-medium">{product.title}</span>
+        <span className="text-[#1C1917] font-medium truncate max-w-[200px] sm:max-w-none">
+          {product.title}
+        </span>
       </nav>
 
       {/* Main Split Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
         {/* Left: Zoom-to-Inspect Gallery */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 space-y-3 sm:space-y-4">
           <div
             onMouseEnter={() => setZoomActive(true)}
             onMouseLeave={() => setZoomActive(false)}
             onMouseMove={handleMouseMove}
             onClick={() => setZoomActive((z) => !z)}
-            className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-[#E7E0D6] bg-[#F3EDE4] cursor-zoom-in select-none"
+            className="relative aspect-[4/5] w-full rounded-xl sm:rounded-2xl overflow-hidden border border-[#E7E0D6] bg-[#F3EDE4] cursor-zoom-in select-none"
           >
             <Image
               src={activeImage.url}
@@ -247,14 +249,18 @@ export function ProductDetailClient({
                   : undefined
               }
             />
-            <div className="absolute bottom-4 right-4 rounded-full bg-[#1C1917]/80 text-white px-3 py-1.5 text-xs flex items-center gap-1.5 backdrop-blur-sm pointer-events-none">
-              <ZoomIn className="h-3.5 w-3.5" />
-              {zoomActive ? "Inspecting fabric weave (2.15×)" : "Hover or tap to inspect weave"}
+            <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 rounded-full bg-[#1C1917]/80 text-white px-2.5 py-1 sm:px-3 sm:py-1.5 text-[11px] sm:text-xs flex items-center gap-1.5 backdrop-blur-sm pointer-events-none">
+              <ZoomIn className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+              <span>
+                {zoomActive
+                  ? "Inspecting weave (2.15×)"
+                  : "Tap or hover to inspect weave"}
+              </span>
             </div>
           </div>
 
           {images.length > 1 && (
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
               {images.map((img, idx) => (
                 <button
                   key={img.id}
@@ -280,9 +286,9 @@ export function ProductDetailClient({
         </div>
 
         {/* Right: Textile Unit Selector & Details */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 space-y-5 sm:space-y-6">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <Badge variant="indigo">{product.fabric_type}</Badge>
               {product.occasion_tags.map((tag) => (
                 <Badge key={tag} variant="secondary">
@@ -291,11 +297,11 @@ export function ProductDetailClient({
               ))}
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917]">
+            <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#1C1917] leading-tight">
               {product.title}
             </h1>
 
-            <div className="flex items-center gap-4 text-sm">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1 font-semibold text-[#1C1917]">
                 <Star className="h-4 w-4 fill-[#B45309] text-[#B45309]" />
                 {product.rating_avg.toFixed(1)}
@@ -317,7 +323,7 @@ export function ProductDetailClient({
           {/* Colourway Variant Selector */}
           {product.variants.length > 0 && (
             <div className="space-y-2.5">
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-semibold uppercase tracking-wider text-[#57534E]">
                   Colourway:{" "}
                   <strong className="text-[#1C1917]">{variant?.name}</strong>
@@ -336,7 +342,7 @@ export function ProductDetailClient({
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {product.variants.map((v, idx) => (
                   <button
                     key={v.id}
@@ -352,10 +358,10 @@ export function ProductDetailClient({
                     }`}
                   >
                     <span
-                      className="h-3.5 w-3.5 rounded-full border border-white/60"
+                      className="h-3.5 w-3.5 rounded-full border border-white/60 shrink-0"
                       style={{ backgroundColor: v.hex_color }}
                     />
-                    {v.name}
+                    <span>{v.name}</span>
                   </button>
                 ))}
               </div>
@@ -363,19 +369,19 @@ export function ProductDetailClient({
           )}
 
           {/* Textile-Specific Selling Unit Selector */}
-          <div className="space-y-3 rounded-xl border border-[#E7E0D6] bg-white p-5">
-            <div className="flex items-center justify-between">
+          <div className="space-y-3 rounded-xl border border-[#E7E0D6] bg-white p-3.5 sm:p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#57534E] flex items-center gap-1.5">
                 <Ruler className="h-3.5 w-3.5 text-[#B45309]" />
                 Choose Fabric Cut / Length
               </span>
-              <span className="text-xs text-[#0F766E] font-medium">
+              <span className="text-[11px] sm:text-xs text-[#0F766E] font-medium">
                 {variant?.wholesale_discount_pct}% off orders ≥{" "}
                 {variant?.wholesale_min_yards} yds
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
               {SELLING_UNITS.map((u) => {
                 const unitPrice = variant
                   ? calculateUnitPrice(variant, u.id)
@@ -390,24 +396,27 @@ export function ProductDetailClient({
                       setSellingUnit(u.id);
                       setQuantity(1);
                     }}
-                    className={`rounded-xl border p-3 text-left transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+                    className={`rounded-xl border p-2.5 sm:p-3 text-left transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                       sellingUnit === u.id
                         ? "border-[#B45309] bg-[#FAF8F5] ring-2 ring-[#B45309]/25"
                         : "border-[#E7E0D6] bg-white hover:border-[#C26D2E]"
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-sm font-semibold text-[#1C1917]">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="text-xs sm:text-sm font-semibold text-[#1C1917]">
                         {u.label}
                       </span>
-                      <Badge variant="secondary" className="text-[10px]">
+                      <Badge
+                        variant="secondary"
+                        className="text-[9px] sm:text-[10px] px-1.5 sm:px-2"
+                      >
                         {u.shortLabel}
                       </Badge>
                     </div>
-                    <p className="text-[11px] text-[#57534E] mt-1 line-clamp-1">
+                    <p className="hidden sm:block text-[11px] text-[#57534E] mt-1 line-clamp-1">
                       {u.description}
                     </p>
-                    <p className="text-sm font-bold text-[#B45309] mt-2">
+                    <p className="text-xs sm:text-sm font-bold text-[#B45309] mt-1.5 sm:mt-2">
                       {formatNaira(unitPrice)}
                     </p>
                   </button>
@@ -416,19 +425,19 @@ export function ProductDetailClient({
             </div>
 
             {/* Quantity & Calculated Price */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#F3EDE4]">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F3EDE4]">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <span className="text-xs font-medium text-[#57534E]">Qty:</span>
                 <div className="inline-flex items-center rounded-md border border-[#DFD6C9] bg-[#FAF8F5]">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3EDE4]"
+                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3EDE4] cursor-pointer"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
-                  <span className="w-10 text-center text-sm font-semibold">
+                  <span className="w-8 sm:w-10 text-center text-sm font-semibold">
                     {quantity}
                   </span>
                   <button
@@ -438,25 +447,25 @@ export function ProductDetailClient({
                         Math.min(Math.max(1, maxUnitsAvailable), q + 1)
                       )
                     }
-                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3EDE4]"
+                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3EDE4] cursor-pointer"
                     aria-label="Increase quantity"
                   >
                     <Plus className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <span className="text-xs text-[#57534E]">
-                  = <strong className="text-[#1C1917]">{calc.totalYards} yards</strong>
+                  = <strong className="text-[#1C1917]">{calc.totalYards} yds</strong>
                 </span>
               </div>
 
-              <div className="text-left sm:text-right">
-                <p className="text-2xl font-bold text-[#1C1917]">
+              <div className="text-right">
+                <p className="text-xl sm:text-2xl font-bold text-[#1C1917]">
                   {formatNaira(calc.subtotal)}
                 </p>
                 {calc.wholesaleApplied && (
-                  <p className="text-xs font-medium text-[#0F766E] flex items-center sm:justify-end gap-1">
+                  <p className="text-[11px] sm:text-xs font-medium text-[#0F766E] flex items-center justify-end gap-1">
                     <Sparkles className="h-3 w-3" />
-                    Wholesale tier discount applied!
+                    Wholesale applied
                   </p>
                 )}
               </div>
@@ -464,12 +473,12 @@ export function ProductDetailClient({
           </div>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <Button
               type="button"
               variant="primary"
               size="lg"
-              className="flex-1"
+              className="w-full sm:flex-1"
               onClick={handleAddToBag}
               disabled={!inStockForSelection}
             >
@@ -479,32 +488,38 @@ export function ProductDetailClient({
                 : "Out of Stock for Cut"}
             </Button>
 
-            <Button
-              type="button"
-              variant="outline"
-              size="lg"
-              onClick={handleToggleWishlist}
-              aria-label="Save to wishlist"
-            >
-              <Heart
-                className={`h-4 w-4 ${wishlisted ? "fill-[#B45309] text-[#B45309]" : ""}`}
-              />
-            </Button>
-
-            <Button asChild variant="emerald" size="lg">
-              <a
-                href={whatsappShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                className="w-full sm:w-auto"
+                onClick={handleToggleWishlist}
+                aria-label="Save to wishlist"
               >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </a>
-            </Button>
+                <Heart
+                  className={`h-4 w-4 ${wishlisted ? "fill-[#B45309] text-[#B45309]" : ""}`}
+                />
+                <span className="sm:hidden">
+                  {wishlisted ? "Saved" : "Wishlist"}
+                </span>
+              </Button>
+
+              <Button asChild variant="emerald" size="lg" className="w-full sm:w-auto">
+                <a
+                  href={whatsappShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp
+                </a>
+              </Button>
+            </div>
           </div>
 
           {/* Trust Micro-Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#57534E] pt-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 text-xs text-[#57534E] pt-1">
             <div className="flex items-center gap-2 rounded-lg bg-[#F3EDE4]/70 p-2.5">
               <ShieldCheck className="h-4 w-4 text-[#0F766E] shrink-0" />
               <span>100% Authentic Guaranteed</span>
@@ -523,18 +538,22 @@ export function ProductDetailClient({
 
       {/* Specs, Care & Customer Reviews Tabs */}
       <Tabs defaultValue="specs" className="w-full">
-        <TabsList>
-          <TabsTrigger value="specs">Fabric Specifications</TabsTrigger>
-          <TabsTrigger value="care">Care &amp; Tailoring Guide</TabsTrigger>
-          <TabsTrigger value="reviews">
-            Customer Reviews ({reviews.length})
+        <TabsList className="w-full sm:w-auto justify-start overflow-x-auto h-auto p-1">
+          <TabsTrigger value="specs" className="text-xs sm:text-sm">
+            Specifications
+          </TabsTrigger>
+          <TabsTrigger value="care" className="text-xs sm:text-sm">
+            Care &amp; Tailoring
+          </TabsTrigger>
+          <TabsTrigger value="reviews" className="text-xs sm:text-sm">
+            Reviews ({reviews.length})
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="specs">
-          <div className="rounded-xl border border-[#E7E0D6] bg-white p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          <div className="rounded-xl border border-[#E7E0D6] bg-white p-4 sm:p-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-sm">
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C857B]">
+              <p className="text-[11px] sm:text-xs uppercase tracking-wider text-[#8C857B]">
                 Fabric Weave
               </p>
               <p className="font-semibold text-[#1C1917] mt-1">
@@ -542,7 +561,7 @@ export function ProductDetailClient({
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C857B]">
+              <p className="text-[11px] sm:text-xs uppercase tracking-wider text-[#8C857B]">
                 Origin
               </p>
               <p className="font-semibold text-[#1C1917] mt-1">
@@ -550,7 +569,7 @@ export function ProductDetailClient({
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C857B]">
+              <p className="text-[11px] sm:text-xs uppercase tracking-wider text-[#8C857B]">
                 Fabric Width
               </p>
               <p className="font-semibold text-[#1C1917] mt-1">
@@ -558,7 +577,7 @@ export function ProductDetailClient({
               </p>
             </div>
             <div>
-              <p className="text-xs uppercase tracking-wider text-[#8C857B]">
+              <p className="text-[11px] sm:text-xs uppercase tracking-wider text-[#8C857B]">
                 Pattern &amp; Weight
               </p>
               <p className="font-semibold text-[#1C1917] mt-1">
@@ -570,7 +589,7 @@ export function ProductDetailClient({
         </TabsContent>
 
         <TabsContent value="care">
-          <div className="rounded-xl border border-[#E7E0D6] bg-white p-6 space-y-3 text-sm text-[#57534E]">
+          <div className="rounded-xl border border-[#E7E0D6] bg-white p-4 sm:p-6 space-y-3 text-sm text-[#57534E]">
             <h3 className="font-serif text-lg font-semibold text-[#1C1917]">
               Preserving Your Wrapper
             </h3>
@@ -593,7 +612,7 @@ export function ProductDetailClient({
         </TabsContent>
 
         <TabsContent value="reviews">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             <div className="lg:col-span-7 space-y-4">
               {reviews.length === 0 ? (
                 <div className="rounded-xl border border-[#E7E0D6] bg-white p-8 text-center text-sm text-[#57534E]">
@@ -603,9 +622,9 @@ export function ProductDetailClient({
                 reviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="rounded-xl border border-[#E7E0D6] bg-white p-5 space-y-2"
+                    className="rounded-xl border border-[#E7E0D6] bg-white p-4 sm:p-5 space-y-2"
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="font-semibold text-sm text-[#1C1917]">
                           {rev.author_name}
@@ -642,7 +661,7 @@ export function ProductDetailClient({
 
             <form
               onSubmit={handleReviewSubmit}
-              className="lg:col-span-5 rounded-xl border border-[#E7E0D6] bg-white p-6 space-y-4 h-fit"
+              className="lg:col-span-5 rounded-xl border border-[#E7E0D6] bg-white p-4 sm:p-6 space-y-4 h-fit"
             >
               <h3 className="font-serif text-lg font-semibold text-[#1C1917]">
                 Write a Fabric Review
@@ -711,26 +730,26 @@ export function ProductDetailClient({
         </TabsContent>
       </Tabs>
 
-      {/* Related Fabrics */}
+      {/* Related Fabrics — Minimum 2 columns on mobile */}
       {relatedProducts.length > 0 && (
-        <section className="space-y-6 pt-4">
-          <div className="flex items-end justify-between">
+        <section className="space-y-5 sm:space-y-6 pt-2 sm:pt-4">
+          <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#B45309] font-semibold">
                 Curated Pairings
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
+              <h2 className="font-serif text-xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                 You May Also Love
               </h2>
             </div>
             <Link
               href="/shop"
-              className="text-sm font-semibold text-[#B45309] hover:underline"
+              className="text-xs sm:text-sm font-semibold text-[#B45309] hover:underline shrink-0"
             >
               View All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {relatedProducts.map((rel) => (
               <ProductCard key={rel.id} product={rel} />
             ))}

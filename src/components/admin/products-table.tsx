@@ -131,7 +131,10 @@ export function ProductsTable({
                 {formatNaira(v?.price_per_yard ?? 0)}
               </p>
               <p className="text-[11px] text-[#57534E]">
-                6-yd: {formatNaira(v?.price_full_piece ?? (v?.price_per_yard ?? 0) * 6)}
+                6-yd:{" "}
+                {formatNaira(
+                  v?.price_full_piece ?? (v?.price_per_yard ?? 0) * 6
+                )}
               </p>
             </div>
           );
@@ -225,9 +228,11 @@ export function ProductsTable({
     getFilteredRowModel: getFilteredRowModel(),
   });
 
+  const rows = table.getRowModel().rows;
+
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative w-full sm:w-72">
           <Search className="h-4 w-4 text-[#8C857B] absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
@@ -238,7 +243,7 @@ export function ProductsTable({
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           <input
             ref={csvInputRef}
             type="file"
@@ -262,7 +267,12 @@ export function ProductsTable({
               Export CSV
             </a>
           </Button>
-          <Button asChild variant="primary" size="sm">
+          <Button
+            asChild
+            variant="primary"
+            size="sm"
+            className="col-span-2 sm:col-span-1"
+          >
             <Link href="/admin/products/new">
               <Plus className="h-3.5 w-3.5" />
               Add Fabric
@@ -271,7 +281,111 @@ export function ProductsTable({
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#E7E0D6] bg-white overflow-x-auto">
+      {/* Mobile Cards View */}
+      <div className="space-y-3 md:hidden">
+        {rows.length === 0 ? (
+          <div className="rounded-xl border border-[#E7E0D6] bg-white p-8 text-center text-sm text-[#57534E]">
+            No fabrics match your search.
+          </div>
+        ) : (
+          rows.map((row) => {
+            const p = row.original;
+            const v = p.variants[0];
+            const totalStock = p.variants.reduce(
+              (s, item) => s + item.stock_yards,
+              0
+            );
+            const lowStock = p.variants.some(
+              (item) => item.stock_yards <= item.low_stock_threshold
+            );
+
+            return (
+              <div
+                key={p.id}
+                className="rounded-xl border border-[#E7E0D6] bg-white p-4 space-y-3"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="relative h-16 w-14 rounded-lg overflow-hidden shrink-0 bg-[#F3EDE4]">
+                    <Image
+                      src={p.images[0]?.url || "/images/fabrics/ankara-royal.svg"}
+                      alt={p.title}
+                      fill
+                      className="object-cover"
+                      sizes="56px"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-sm text-[#1C1917] line-clamp-2">
+                        {p.title}
+                      </p>
+                      <Badge
+                        variant={p.is_active ? "emerald" : "secondary"}
+                        className="shrink-0 text-[10px]"
+                      >
+                        {p.is_active ? "Active" : "Draft"}
+                      </Badge>
+                    </div>
+                    <p className="text-xs text-[#57534E] mt-0.5">
+                      {p.fabric_type} · {p.variants.length} colourway(s)
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#FAF8F5] p-2.5 text-xs">
+                  <div>
+                    <p className="text-[#8C857B]">Price / Yard</p>
+                    <p className="font-bold text-[#1C1917]">
+                      {formatNaira(v?.price_per_yard ?? 0)}
+                    </p>
+                    <p className="text-[11px] text-[#57534E]">
+                      6-yd:{" "}
+                      {formatNaira(
+                        v?.price_full_piece ?? (v?.price_per_yard ?? 0) * 6
+                      )}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-[#8C857B]">Inventory</p>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                      <span className="font-bold text-[#1C1917]">
+                        {totalStock} yds
+                      </span>
+                      {lowStock && (
+                        <Badge variant="warning" className="text-[10px]">
+                          Low
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button asChild variant="outline" size="sm" className="flex-1">
+                    <Link href={`/admin/products/${p.id}/edit`}>
+                      <Pencil className="h-3.5 w-3.5" />
+                      Edit Fabric
+                    </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="text-[#B91C1C] border-red-200 hover:bg-red-50"
+                    onClick={() => handleDelete(p.id, p.title)}
+                    aria-label="Delete fabric"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop TanStack Table */}
+      <div className="hidden md:block rounded-xl border border-[#E7E0D6] bg-white overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-[#FAF8F5] border-b border-[#E7E0D6]">
             {table.getHeaderGroups().map((hg) => (
@@ -293,7 +407,7 @@ export function ProductsTable({
             ))}
           </thead>
           <tbody className="divide-y divide-[#F3EDE4]">
-            {table.getRowModel().rows.map((row) => (
+            {rows.map((row) => (
               <tr key={row.id} className="hover:bg-[#FAF8F5]/60">
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id} className="px-4 py-3.5">

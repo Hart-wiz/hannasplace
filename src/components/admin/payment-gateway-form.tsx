@@ -156,10 +156,10 @@ export function PaymentGatewayForm({
 
       {/* Main Dynamic Gateway Configuration Form */}
       <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-[#B45309]" />
-            Paystack Dynamic API Switcher (AES-256-GCM Encrypted)
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="flex items-start sm:items-center gap-2 text-lg sm:text-xl">
+            <KeyRound className="h-5 w-5 text-[#B45309] shrink-0 mt-0.5 sm:mt-0" />
+            <span>Paystack Dynamic API Switcher (AES-256-GCM Encrypted)</span>
           </CardTitle>
           <p className="text-xs text-[#57534E]">
             Rotate Paystack keys or switch between Test and Live modes without
@@ -167,7 +167,7 @@ export function PaymentGatewayForm({
             never sent back to the browser.
           </p>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           <form onSubmit={handleSave} className="space-y-5">
             {/* Mode Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-[#E7E0D6] bg-[#FAF8F5] p-4">
@@ -180,11 +180,11 @@ export function PaymentGatewayForm({
                   settlements).
                 </p>
               </div>
-              <div className="inline-flex rounded-lg bg-[#EAE3D9] p-1">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg bg-[#EAE3D9] p-1">
                 <button
                   type="button"
                   onClick={() => setMode("test")}
-                  className={`px-4 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-all ${
+                  className={`px-4 py-2 sm:py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-all ${
                     mode === "test"
                       ? "bg-white text-amber-900 shadow-sm"
                       : "text-[#57534E]"
@@ -195,7 +195,7 @@ export function PaymentGatewayForm({
                 <button
                   type="button"
                   onClick={() => setMode("live")}
-                  className={`px-4 py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-all ${
+                  className={`px-4 py-2 sm:py-1.5 rounded-md text-xs font-semibold cursor-pointer transition-all ${
                     mode === "live"
                       ? "bg-[#0F766E] text-white shadow-sm"
                       : "text-[#57534E]"
@@ -259,7 +259,7 @@ export function PaymentGatewayForm({
                   Webhook URL (paste into Paystack Dashboard → Settings → API
                   Keys &amp; Webhooks)
                 </Label>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <Input
                     id="pg-wh"
                     value={webhookUrl}
@@ -269,10 +269,11 @@ export function PaymentGatewayForm({
                   <Button
                     type="button"
                     variant="outline"
+                    className="w-full sm:w-auto shrink-0"
                     onClick={copyWebhook}
                   >
                     <Copy className="h-4 w-4" />
-                    Copy
+                    Copy URL
                   </Button>
                 </div>
               </div>
@@ -307,8 +308,13 @@ export function PaymentGatewayForm({
               </div>
             )}
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button type="submit" variant="primary" disabled={saving}>
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Button
+                type="submit"
+                variant="primary"
+                className="w-full sm:w-auto"
+                disabled={saving}
+              >
                 <ShieldCheck className="h-4 w-4" />
                 {saving
                   ? "Encrypting & Saving..."
@@ -317,6 +323,7 @@ export function PaymentGatewayForm({
               <Button
                 type="button"
                 variant="outline"
+                className="w-full sm:w-auto"
                 disabled={testing}
                 onClick={handleTestConnection}
               >
@@ -330,49 +337,78 @@ export function PaymentGatewayForm({
 
       {/* Immutable Audit Log */}
       <Card>
-        <CardHeader>
-          <CardTitle>Gateway Security Audit Log</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Gateway Security Audit Log
+          </CardTitle>
           <p className="text-xs text-[#57534E]">
             Every key rotation and Test/Live mode change is recorded with admin
             identity and IP address.
           </p>
         </CardHeader>
-        <CardContent className="p-0 overflow-x-auto">
+        <CardContent className="p-0">
           {auditLogs.length === 0 ? (
             <p className="p-6 text-xs text-[#57534E]">
               No payment gateway updates recorded yet.
             </p>
           ) : (
-            <table className="w-full text-xs">
-              <thead className="bg-[#FAF8F5] border-y border-[#E7E0D6]">
-                <tr className="text-left uppercase text-[#57534E]">
-                  <th className="px-5 py-3">Timestamp</th>
-                  <th className="px-5 py-3">Admin</th>
-                  <th className="px-5 py-3">Action</th>
-                  <th className="px-5 py-3">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#F3EDE4]">
+            <>
+              {/* Mobile Audit Cards */}
+              <div className="divide-y divide-[#F3EDE4] md:hidden">
                 {auditLogs.map((log) => (
-                  <tr key={log.id}>
-                    <td className="px-5 py-3 text-[#57534E]">
-                      {formatDateTime(log.created_at)}
-                    </td>
-                    <td className="px-5 py-3 font-medium text-[#1C1917]">
-                      {log.actor_email || "Admin"}
-                    </td>
-                    <td className="px-5 py-3">
+                  <div key={log.id} className="p-4 space-y-2 text-xs">
+                    <div className="flex items-center justify-between gap-2">
                       <Badge variant="indigo" className="text-[10px]">
                         {log.action}
                       </Badge>
-                    </td>
-                    <td className="px-5 py-3 font-mono text-[#57534E]">
+                      <span className="text-[#8C857B]">
+                        {formatDateTime(log.created_at)}
+                      </span>
+                    </div>
+                    <p className="font-medium text-[#1C1917] break-all">
+                      {log.actor_email || "Admin"}
+                    </p>
+                    <p className="font-mono text-[11px] text-[#57534E] bg-[#FAF8F5] rounded p-2 break-all">
                       {JSON.stringify(log.metadata)}
-                    </td>
-                  </tr>
+                    </p>
+                  </div>
                 ))}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Desktop Audit Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead className="bg-[#FAF8F5] border-y border-[#E7E0D6]">
+                    <tr className="text-left uppercase text-[#57534E]">
+                      <th className="px-5 py-3">Timestamp</th>
+                      <th className="px-5 py-3">Admin</th>
+                      <th className="px-5 py-3">Action</th>
+                      <th className="px-5 py-3">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#F3EDE4]">
+                    {auditLogs.map((log) => (
+                      <tr key={log.id}>
+                        <td className="px-5 py-3 text-[#57534E]">
+                          {formatDateTime(log.created_at)}
+                        </td>
+                        <td className="px-5 py-3 font-medium text-[#1C1917]">
+                          {log.actor_email || "Admin"}
+                        </td>
+                        <td className="px-5 py-3">
+                          <Badge variant="indigo" className="text-[10px]">
+                            {log.action}
+                          </Badge>
+                        </td>
+                        <td className="px-5 py-3 font-mono text-[#57534E]">
+                          {JSON.stringify(log.metadata)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </CardContent>
       </Card>

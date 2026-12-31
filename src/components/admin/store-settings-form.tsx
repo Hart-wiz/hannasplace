@@ -87,10 +87,12 @@ export function StoreSettingsForm({
   return (
     <form onSubmit={handleSave} className="space-y-6">
       <Card>
-        <CardHeader>
-          <CardTitle>Brand Identity &amp; Contact</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Brand Identity &amp; Contact
+          </CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Store Name</Label>
             <Input
@@ -153,22 +155,24 @@ export function StoreSettingsForm({
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Nigerian Shipping Zones &amp; Rates (₦)</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Nigerian Shipping Zones &amp; Rates (₦)
+          </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 space-y-3">
           {zones.map((z, idx) => (
             <div
               key={z.zone}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-3 rounded-lg border border-[#E7E0D6] p-3.5 items-center"
+              className="grid grid-cols-2 sm:grid-cols-12 gap-3 rounded-lg border border-[#E7E0D6] p-3.5 items-center"
             >
-              <div className="sm:col-span-5">
+              <div className="col-span-2 sm:col-span-5">
                 <p className="font-semibold text-sm text-[#1C1917]">{z.zone}</p>
-                <p className="text-[11px] text-[#57534E] truncate">
+                <p className="text-[11px] text-[#57534E] line-clamp-2 sm:truncate">
                   {z.states.join(", ")}
                 </p>
               </div>
-              <div className="sm:col-span-3 space-y-1">
+              <div className="col-span-1 sm:col-span-3 space-y-1">
                 <Label className="text-[11px]">Fee (₦)</Label>
                 <Input
                   type="number"
@@ -178,7 +182,7 @@ export function StoreSettingsForm({
                   }
                 />
               </div>
-              <div className="sm:col-span-4 space-y-1">
+              <div className="col-span-1 sm:col-span-4 space-y-1">
                 <Label className="text-[11px]">Estimated ETA</Label>
                 <Input
                   value={z.eta}
@@ -191,10 +195,10 @@ export function StoreSettingsForm({
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>Social Media Links</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">Social Media Links</CardTitle>
         </CardHeader>
-        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <Label>Instagram URL</Label>
             <Input
@@ -224,7 +228,13 @@ export function StoreSettingsForm({
       </Card>
 
       <div className="flex justify-end">
-        <Button type="submit" variant="primary" size="lg" disabled={saving}>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="w-full sm:w-auto"
+          disabled={saving}
+        >
           <Save className="h-4 w-4" />
           {saving ? "Saving Settings..." : "Save Store Settings"}
         </Button>

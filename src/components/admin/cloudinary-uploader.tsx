@@ -144,7 +144,7 @@ export function CloudinaryUploader({
           uploadFiles(e.dataTransfer.files);
         }}
         onClick={() => inputRef.current?.click()}
-        className={`rounded-xl border-2 border-dashed p-8 text-center transition-colors cursor-pointer ${
+        className={`rounded-xl border-2 border-dashed p-5 sm:p-8 text-center transition-colors cursor-pointer ${
           dragging
             ? "border-[#B45309] bg-[#FAF8F5]"
             : "border-[#DFD6C9] bg-[#FAF8F5]/50 hover:border-[#B45309]"

@@ -90,10 +90,10 @@ export function CouponsManager({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <Card className="lg:col-span-5 h-fit">
-        <CardHeader>
-          <CardTitle>Create Promo Code</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">Create Promo Code</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0">
           <form onSubmit={handleCreate} className="space-y-4">
             <div className="space-y-1.5">
               <Label>Coupon Code</Label>
@@ -112,7 +112,7 @@ export function CouponsManager({
                 placeholder="Seasonal discount for bridal laces"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label>Type</Label>
                 <select
@@ -179,17 +179,19 @@ export function CouponsManager({
       </Card>
 
       <Card className="lg:col-span-7">
-        <CardHeader>
-          <CardTitle>Active &amp; Scheduled Coupons</CardTitle>
+        <CardHeader className="p-4 sm:p-6">
+          <CardTitle className="text-lg sm:text-xl">
+            Active &amp; Scheduled Coupons
+          </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
+        <CardContent className="p-4 pt-0 sm:p-6 sm:pt-0 space-y-3">
           {coupons.map((c) => (
             <div
               key={c.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E7E0D6] p-4"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E7E0D6] p-4"
             >
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
+              <div className="space-y-1 min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono font-bold text-sm text-[#1C1917]">
                     {c.code}
                   </span>
@@ -204,21 +206,26 @@ export function CouponsManager({
                   {c.usage_limit ? ` / ${c.usage_limit}` : ""} times
                 </p>
               </div>
-              <div className="flex items-center gap-3">
-                <Switch
-                  checked={c.is_active}
-                  onCheckedChange={() => toggleActive(c)}
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="text-[#B91C1C]"
-                  onClick={() => handleDelete(c.id)}
-                  aria-label="Delete coupon"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F3EDE4]">
+                <span className="text-xs text-[#57534E] sm:hidden">
+                  {c.is_active ? "Active" : "Paused"}
+                </span>
+                <div className="flex items-center gap-3">
+                  <Switch
+                    checked={c.is_active}
+                    onCheckedChange={() => toggleActive(c)}
+                  />
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="text-[#B91C1C]"
+                    onClick={() => handleDelete(c.id)}
+                    aria-label="Delete coupon"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             </div>
           ))}
